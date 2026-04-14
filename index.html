@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Ferme de Poulets</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header class="header">
+            <h1>🐔 Gestion de Ferme de Poulets</h1>
+            <p>Système de gestion complet</p>
+        </header>
+
+        <!-- Menu principal -->
+        <nav class="menu">
+            <button class="menu-btn" onclick="chargerTable('ferme')">Ferme</button>
+            <button class="menu-btn" onclick="chargerTable('fermier')">Fermier</button>
+            <button class="menu-btn" onclick="chargerTable('veterinaire')">Vétérinaire</button>
+            <button class="menu-btn" onclick="chargerTable('vendeur')">Vendeur</button>
+            <button class="menu-btn" onclick="chargerTable('client')">Client</button>
+            <button class="menu-btn" onclick="chargerTable('batiment')">Bâtiment</button>
+            <button class="menu-btn" onclick="chargerTable('bande')">Bande</button>
+            <button class="menu-btn" onclick="chargerTable('equipement')">Équipement</button>
+            <button class="menu-btn" onclick="chargerTable('fournisseur')">Fournisseur</button>
+            <button class="menu-btn" onclick="chargerTable('aliment')">Aliment</button>
+            <button class="menu-btn" onclick="chargerTable('magasin')">Magasin</button>
+            <button class="menu-btn" onclick="chargerTable('commande')">Commande</button>
+            <button class="menu-btn" onclick="chargerTable('prophylaxie')">Prophylaxie</button>
+        </nav>
+
+        <!-- Zone principale -->
+        <main class="main-content">
+            <!-- Bouton Ajouter -->
+            <div class="actions">
+                <button class="btn-add" onclick="afficherFormulaireAjouter()">+ Ajouter</button>
+            </div>
+
+            <!-- Tableau des données -->
+            <div id="tableau-container" class="tableau-container">
+                <p style="text-align: center; color: #666;">Sélectionnez une catégorie pour commencer</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal pour Ajouter/Modifier -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fermerModal()">&times;</span>
+            <h2 id="modal-titre">Ajouter un élément</h2>
+            <form id="form-element" onsubmit="soumettreFormulaire(event)">
+                <div id="form-fields"></div>
+                <button type="submit" class="btn-submit">Enregistrer</button>
+                <button type="button" class="btn-cancel" onclick="fermerModal()">Annuler</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

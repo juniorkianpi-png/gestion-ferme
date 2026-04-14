@@ -1,0 +1,126 @@
+GUIDE D'UTILISATION - FERME POULETS
+===================================
+
+ACCUEIL DE L'APPLICATION
+=========================
+
+En haut : "🐔 Gestion de Ferme de Poulets" avec en-tête violet
+Au-dessous : Un menu horizontal avec 13 boutons représentant les 13 classes
+
+UTILISER LE MENU
+================
+
+Le menu contient les 13 catégories :
+1. Ferme - Informations sur les fermes
+2. Fermier - Les employés de la ferme
+3. Vétérinaire - Les professionnels vétérinaires
+4. Vendeur - L'équipe de vente
+5. Client - Les clients
+6. Bâtiment - Les structures (poulailler, hangar, etc.)
+7. Bande - Les groupes de poulets
+8. Équipement - Matériel et équipements
+9. Fournisseur - Les fournisseurs
+10. Aliment - Le stock d'aliments
+11. Magasin - Les magasins de stockage
+12. Commande - Les commandes des clients
+13. Prophylaxie - Traitements et soins
+
+CLIQUER SUR UNE CATÉGORIE
+==========================
+
+Quand vous cliquez sur un bouton (ex: "Fermier") :
+- Le bouton devient bleu (il est actif)
+- Un tableau s'affiche avec tous les fermiers
+- Chaque ligne contient les informations (nom, email, téléphone, etc.)
+- À droite : 2 boutons "Modifier" et "Supprimer"
+
+AJOUTER UN NOUVEL ÉLÉMENT
+==========================
+
+1. Cliquer sur "+ Ajouter" (bouton vert)
+2. Une fenêtre "modal" s'ouvre avec un formulaire
+3. Remplir tous les champs :
+   - Les champs requis ont une bordure
+   - Les dates sont au format YYYY-MM-DD (2024-01-15)
+   - Les emails sont validés
+4. Cliquer "Enregistrer" (bouton vert)
+5. Le nouvel élément apparaît en haut du tableau
+6. Un message de confirmation s'affiche
+
+MODIFIER UN ÉLÉMENT
+===================
+
+1. Cliquer sur le bouton "Modifier" d'une ligne
+2. Le formulaire s'ouvre pré-rempli avec les données actuelles
+3. Modifier les champs que vous voulez
+4. Cliquer "Enregistrer"
+5. Le tableau se met à jour
+
+SUPPRIMER UN ÉLÉMENT
+====================
+
+1. Cliquer sur le bouton "Supprimer" d'une ligne
+2. Une confirmation vous demande "Êtes-vous sûr ?"
+3. Cliquer "OK" pour confirmer la suppression
+4. L'élément disparaît du tableau
+5. Un message de confirmation s'affiche
+
+TABLEAU DES DONNÉES
+====================
+
+Format : Chaque ligne représente un élément
+- Les données s'affichent dans des colonnes
+- Si aucun élément : "Aucune donnée" s'affiche
+- Les lignes alternent entre blanc et gris clair
+- En survol : la ligne devient grise (feedback utilisateur)
+
+MESSAGES
+========
+
+Messages en bas à gauche :
+- Vert = Succès (élément ajouté/modifié/supprimé)
+- Rouge = Erreur (problème de base de données)
+- Les messages disparaissent après 3 secondes
+
+EXEMPLE PAS À PAS
+=================
+
+Ajouter un nouveau fermier :
+
+1. Cliquer sur "Fermier" (menu)
+2. Le tableau "Fermier" s'affiche
+3. Cliquer "+ Ajouter"
+4. Remplir :
+   - Nom : Jean Dupont
+   - Email : jean@ferme.com
+   - Téléphone : 06 12 34 56 78
+   - Date d'embauche : 2024-01-20
+   - ID Ferme : 1
+5. Cliquer "Enregistrer"
+6. "Jean Dupont" apparaît en haut du tableau
+
+CONSEILS D'UTILISATION
+======================
+
+✓ Les IDs (ID Ferme, ID Bâtiment, etc.) doivent exister dans leur table
+✓ Remplir les champs requis (marqués avec *)
+✓ Les dates au format : YYYY-MM-DD (exemple: 2024-01-15)
+✓ Vérifier les données avant de soumettre
+✓ L'ordre des éléments : du plus récent au plus ancien
+
+LIAISONS ENTRE TABLES
+=====================
+
+Les tables sont liées :
+- Fermier → Ferme (via ferme_id)
+- Bâtiment → Ferme (via ferme_id)
+- Bande → Bâtiment (via batiment_id)
+- Aliment → Fournisseur (via fournisseur_id)
+- Commande → Client + Vendeur
+- Prophylaxie → Bande + Vétérinaire
+
+Exemple : Créer une bande
+1. D'abord créer un bâtiment (avec une ferme existante)
+2. Puis créer une bande (avec le bâtiment créé)
+
+BON USAGE ! 🚀

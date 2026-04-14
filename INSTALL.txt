@@ -1,0 +1,109 @@
+INSTRUCTIONS D'INSTALLATION - FERME POULETS
+===========================================
+
+ÉTAPES À SUIVRE :
+
+1. INSTALLER WAMP SERVER (ou XAMPP)
+   - Télécharger depuis : https://www.wampserver.com/
+   - Installer avec les paramètres par défaut
+
+2. VÉRIFIER QUE LE SERVEUR FONCTIONNE
+   - Démarrer WampServer
+   - L'icône dans la barre des tâches doit être verte
+   - Aller à http://localhost/ pour vérifier
+
+3. PLACER LE PROJET
+   - Copier le dossier "ferme_poulets" dans :
+     C:\wamp\www\
+   - Ou dans C:\xampp\htdocs\ si vous utilisez XAMPP
+
+4. CRÉER LA BASE DE DONNÉES
+
+   Option A - Via phpMyAdmin (RECOMMANDÉ pour débuter) :
+   -------
+   a) Ouvrir http://localhost/phpmyadmin
+   b) Cliquer sur l'onglet "SQL" en haut
+   c) Copier-coller le contenu de "base_de_donnees.sql"
+   d) Cliquer "Exécuter"
+   e) La base de données est créée !
+
+   Option B - Via ligne de commande :
+   -------
+   a) Ouvrir l'Invite de Commande
+   b) Taper : mysql -u root -p < "C:\Users\MR TSAKOU\Desktop\ferme_poulets\base_de_donnees.sql"
+   c) Laisser vide le mot de passe (appuyer sur Entrée)
+
+5. VÉRIFIER LA CONNEXION DANS config.php
+   - Ouvrir le fichier "config.php"
+   - Les paramètres par défaut sont généralement corrects :
+     DB_HOST = localhost
+     DB_USER = root
+     DB_PASS = (vide)
+   - Si vous avez défini un mot de passe MySQL, l'ajouter ici
+
+6. ACCÉDER À L'APPLICATION
+   - Ouvrir votre navigateur
+   - Aller à : http://localhost/ferme_poulets/
+   - L'application devrait s'afficher !
+
+7. PREMIERS PAS
+   - Cliquer sur "Ferme" dans le menu
+   - Vous verrez les 2 fermes d'exemple
+   - Cliquer "+ Ajouter" pour ajouter une nouvelle ferme
+   - Remplir le formulaire et cliquer "Enregistrer"
+   - Cliquer "Modifier" ou "Supprimer" pour tester
+
+DÉPANNAGE :
+===========
+
+Problème : "Erreur de connexion"
+Solution : 
+- S'assurer que MySQL est démarré dans WampServer
+- Vérifier que la base de données a été créée (phpMyAdmin)
+- Vérifier les paramètres dans config.php
+
+Problème : "Page blanche"
+Solution :
+- Vérifier que vous utilisez http://localhost/ferme_poulets/
+- Vérifier que le dossier est dans le bon endroit (C:\wamp\www\)
+- Vérifier la console du navigateur (F12) pour les erreurs
+
+Problème : Les modifications ne s'enregistrent pas
+Solution :
+- Ouvrir phpMyAdmin et vérifier que la base de données existe
+- Vérifier que le script SQL a été exécuté complètement
+- Vérifier les permissions du fichier config.php
+
+FICHIERS DU PROJET :
+===================
+
+1. index.html      → Page principale (interface utilisateur)
+2. style.css       → Styles et mise en page
+3. script.js       → Logique JavaScript (interactions)
+4. config.php      → Configuration de la base de données
+5. api.php         → API pour ajouter/modifier/supprimer/lister
+6. base_de_donnees.sql → Script de création des tables
+7. README.md       → Documentation complète
+8. INSTALL.txt     → Ce fichier
+
+STRUCTURE DE LA BDD :
+====================
+
+13 tables créées :
+- ferme
+- fermier
+- veterinaire
+- vendeur
+- client
+- batiment
+- bande
+- equipement
+- fournisseur
+- aliment
+- magasin
+- commande
+- prophylaxie
+
+Les données d'exemple sont incluses dans base_de_donnees.sql
+
+BON DÉVELOPPEMENT ! 🚀
